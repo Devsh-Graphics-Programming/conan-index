@@ -1,4 +1,4 @@
 sources:
   "1.0":
-    url: "https://github.com/Devsh-Graphics-Programming/cmake-bundle-imports/archive/refs/heads/main.tar.gz"
-    sha256: "82b1a60ecd20b9b950d9192a39a94e8157395a9d9b8f49140da4168c71839c80"
+    url: "https://github.com/Devsh-Graphics-Programming/cmake-bundle-imports/archive/refs/tags/v1.0.tar.gz"
+    sha256: "ef931008f021c09f218d45137ef4538360ef488df83ae125d7d91ade5ef7b3a5"

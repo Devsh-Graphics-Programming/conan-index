@@ -31,4 +31,4 @@ class GitVersionTrackingConan(ConanFile):
         self.cpp_info.bindirs = []
         self.cpp_info.libdirs = []
         self.cpp_info.includedirs = []
-        self.cpp_info.builddirs = ["cmake-bundle-imports"]
+        self.cpp_info.builddirs = ["."]
