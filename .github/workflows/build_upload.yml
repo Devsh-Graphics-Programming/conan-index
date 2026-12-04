@@ -38,6 +38,10 @@ jobs:
           - os: windows-2025
             host_profile: windows-msvc195-x64-md
             build_profile: windows-msvc195-x64-md
+          - os: windows-2025
+            build_type: Debug
+            host_profile: windows-msvc195-x64-mdd
+            build_profile: windows-msvc195-x64-mdd
           - os: ubuntu-26.04
             host_profile: linux-clang22-x64
             build_profile: linux-clang22-x64
