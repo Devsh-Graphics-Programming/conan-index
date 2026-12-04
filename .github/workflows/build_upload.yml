@@ -21,7 +21,7 @@ permissions:
 
 jobs:
   build-upload:
-    name: Packages for ${{ matrix.os }}-${{ build_type }} ${{ host_profile }}
+    name: Packages for ${{ matrix.os }}-${{ matrix.build_type }} ${{ matrix.host_profile }}
     runs-on: ${{ matrix.os }}
     defaults:
       run:
