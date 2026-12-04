@@ -68,6 +68,7 @@ class ShadercConan(ConanFile):
         # Check if glslang version still supports HLSL; otherwise, set it to False
         tc.cache_variables["SHADERC_ENABLE_HLSL"] = True
         if is_msvc(self):
+            tc.cache_variables["SHADERC_ENABLE_DEBUG_CRT"] = self.settings.get_safe("compiler.runtime_type") == "Debug"
             tc.cache_variables["SHADERC_ENABLE_SHARED_CRT"] = not is_msvc_static_runtime(self)
         tc.generate()
 

@@ -1,8 +1,27 @@
-diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 51b5469..82feea6 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -135,7 +135,12 @@ endif(MSVC)
+@@ -122,20 +122,30 @@
+   COMMENT "Add copyright")
+ 
+ if(MSVC)
++  option(SHADERC_ENABLE_DEBUG_CRT
++          "Use the debug CRT instead of the release CRT"
++      OFF)
+   option(SHADERC_ENABLE_SHARED_CRT
+           "Use the shared CRT instead of the static CRT"
+ 		  OFF)
++  set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded")
++  if (SHADERC_ENABLE_DEBUG_CRT)
++    string(APPEND CMAKE_MSVC_RUNTIME_LIBRARY "$<$<CONFIG:Debug>:Debug>")
++  endif()
+   if (SHADERC_ENABLE_SHARED_CRT)
+-    set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
+-  else()
+-    set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
++    string(APPEND CMAKE_MSVC_RUNTIME_LIBRARY "DLL")
+   endif()
+ endif(MSVC)
+ 
  
  # Configure subdirectories.
  # We depend on these for later projects, so they should come first.
