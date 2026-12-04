@@ -38,6 +38,10 @@ jobs:
             host_profile: windows-msvc195-x64-md
             build_profile: windows-msvc195-x64-md
           - os: windows-2025
+            build_type: Release
+            host_profile: windows-msvc195-x64-mdd
+            build_profile: windows-msvc195-x64-mdd
+          - os: windows-2025
             build_type: Debug
             host_profile: windows-msvc195-x64-md
             build_profile: windows-msvc195-x64-md
