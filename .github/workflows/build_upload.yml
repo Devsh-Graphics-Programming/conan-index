@@ -21,7 +21,7 @@ permissions:
 
 jobs:
   build-upload:
-    name: Packages for ${{ matrix.os }}
+    name: Packages for ${{ matrix.os }}-${{ build_type }} ${{ host_profile }}
     runs-on: ${{ matrix.os }}
     defaults:
       run:
@@ -36,6 +36,10 @@ jobs:
         os: [windows-2025, ubuntu-26.04]
         include:
           - os: windows-2025
+            host_profile: windows-msvc195-x64-md
+            build_profile: windows-msvc195-x64-md
+          - os: windows-2025
+            build_type: Debug
             host_profile: windows-msvc195-x64-md
             build_profile: windows-msvc195-x64-md
           - os: windows-2025
