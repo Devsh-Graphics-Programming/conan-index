@@ -64,7 +64,7 @@ if __name__ == "__main__":
         check_call([
             "conan", "install", *requires,
             f"-pr:h={profile_host}", f"-pr:b={profile_build}",
-            f"-s:h=build_type={build_type}", *build_args,
+            f"-s:h=build_type={build_type}", f"-s:b=build_type={build_type}", *build_args,
             f"-of=build/{build_type}",
         ], shell=True)
     finally:
